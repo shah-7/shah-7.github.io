@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Syed Daniyal Shah — Operations & Systems Coordinator and Software Engineer based in Islamabad, Pakistan. Available for remote operations, support and systems work." />
+<link rel="icon" href="data:," />
+<title>Syed Daniyal Shah — Operations &amp; Systems Coordinator</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#f8fafc;
+    --surface-2:#eff6ff;
+    --text:#0f172a;
+    --text-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --line-strong:#cbd5e1;
+    --blue:#1d4ed8;
+    --blue-dark:#1e40af;
+    --blue-soft:#dbeafe;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--blue-soft); outline-offset:2px; border-radius:4px}
+  .wrap{max-width:980px; margin:0 auto; padding:0 20px}
+
+  /* Top bar */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(1.2) blur(6px);
+  }
+  .topbar-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--text); font-weight:700; letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .brand small{display:block; font-weight:500; color:var(--muted); font-size:.78rem; line-height:1.2; letter-spacing:0}
+  .monogram-sm{
+    width:38px; height:38px; flex:0 0 38px; border-radius:9px;
+    background:var(--blue); color:#fff; display:grid; place-items:center;
+    font-weight:800; font-size:.95rem; letter-spacing:.02em;
+  }
+  nav.main{display:flex; gap:4px; flex-wrap:wrap}
+  nav.main a{
+    color:var(--text-2); font-size:.92rem; font-weight:600;
+    padding:10px 12px; min-height:40px; display:inline-flex; align-items:center; border-radius:8px;
+  }
+  nav.main a:hover{background:var(--surface); text-decoration:none; color:var(--blue-dark)}
+
+  /* Hero */
+  .hero{padding:44px 0 8px}
+  .hero-grid{display:grid; grid-template-columns:96px 1fr; gap:22px; align-items:start}
+  .monogram-lg{
+    width:96px; height:96px; border-radius:18px;
+    background:var(--blue); color:#fff; display:grid; place-items:center;
+    font-size:2rem; font-weight:800; letter-spacing:.03em;
+    box-shadow:0 1px 2px rgba(15,23,42,.08);
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.82rem; font-weight:700; color:var(--blue-dark);
+    background:var(--surface-2); border:1px solid var(--blue-soft);
+    padding:6px 10px; border-radius:999px; margin-bottom:12px;
+  }
+  .eyebrow i{width:8px; height:8px; border-radius:50%; background:#16a34a; display:inline-block}
+  h1{
+    margin:0; font-size:2.35rem; line-height:1.08; letter-spacing:-.03em; font-weight:800; color:var(--text);
+  }
+  .role{margin:8px 0 0; font-size:1.18rem; line-height:1.4; color:var(--text-2); font-weight:600}
+  .meta{margin:10px 0 0; color:var(--muted); font-size:.96rem}
+  .meta strong{color:var(--text-2); font-weight:600}
+  .summary{margin:18px 0 0; max-width:720px; color:var(--text-2); font-size:1.02rem}
+  .summary strong{color:var(--text)}
+
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:44px; padding:10px 16px; border-radius:9px;
+    font-weight:700; font-size:.95rem; border:1px solid transparent; cursor:pointer;
+  }
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--blue); color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-outline{background:#fff; color:var(--text); border-color:var(--line-strong)}
+  .btn-outline:hover{border-color:var(--blue); color:var(--blue-dark)}
+  .btn svg{width:17px; height:17px; flex:0 0 17px}
+
+  .quicklinks{
+    display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:18px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:.94rem;
+  }
+  .quicklinks a{display:inline-flex; align-items:center; gap:7px; min-height:36px; font-weight:600}
+  .quicklinks svg{width:16px; height:16px; color:var(--muted)}
+  .copy-note{font-size:.85rem; color:#15803d; font-weight:600; min-height:1.2em}
+
+  /* Stats */
+  .stats{
+    margin:28px 0 6px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+  }
+  .stat{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 16px 14px;
+  }
+  .stat b{display:block; font-size:1.55rem; line-height:1.1; letter-spacing:-.02em; color:var(--text)}
+  .stat b span{color:var(--blue)}
+  .stat span.lbl{display:block; margin-top:6px; font-size:.88rem; line-height:1.45; color:var(--muted)}
+  .stat span.lbl strong{color:var(--text-2); font-weight:600}
+
+  /* Sections */
+  section{padding:34px 0 6px}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:6px}
+  h2{margin:0; font-size:1.45rem; letter-spacing:-.02em; font-weight:800}
+  .section-sub{margin:6px 0 0; color:var(--muted); max-width:680px}
+  hr.sep{border:0; border-top:1px solid var(--line); margin:26px 0 0}
+
+  /* Projects */
+  .projects{display:grid; gap:16px; margin-top:18px}
+  .project{
+    border:1px solid var(--line); border-radius:12px; padding:22px;
+    background:#fff;
+  }
+  .project-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:baseline}
+  .project h3{margin:0; font-size:1.16rem; letter-spacing:-.01em; font-weight:750}
+  .project .when{color:var(--muted); font-size:.88rem; font-weight:600; white-space:nowrap}
+  .project .org{margin:3px 0 0; color:var(--blue-dark); font-weight:700; font-size:.92rem}
+  .case-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 26px; margin-top:14px}
+  .case-grid dt{
+    font-size:.76rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:3px;
+  }
+  .case-grid dd{margin:0; color:var(--text-2); font-size:.96rem}
+  .case-grid dd strong{color:var(--text)}
+  .stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+  .tag{
+    font-size:.8rem; font-weight:600; color:var(--text-2);
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px 9px;
+  }
+  .project-link{margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center}
+  .project-link a{font-weight:700; display:inline-flex; align-items:center; gap:6px; min-height:36px}
+  .note{font-size:.9rem; color:var(--muted)}
+  .note strong{color:var(--text-2)}
+
+  /* Experience */
+  .timeline{margin-top:16px; display:grid; gap:0}
+  .job{
+    display:grid; grid-template-columns:170px 1fr; gap:6px 22px;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .job:last-child{border-bottom:0}
+  .job .dates{color:var(--muted); font-size:.9rem; font-weight:700; padding-top:2px}
+  .job h3{margin:0; font-size:1.05rem; font-weight:750}
+  .job .company{color:var(--blue-dark); font-weight:700; font-size:.94rem; margin-top:1px}
+  .job p{margin:7px 0 0; color:var(--text-2); font-size:.96rem; max-width:640px}
+  .job ul{margin:8px 0 0; padding-left:18px; color:var(--text-2); font-size:.96rem}
+  .job li{margin:3px 0}
+
+  /* Skills + education */
+  .two-col{display:grid; grid-template-columns:1.25fr .75fr; gap:28px; margin-top:16px}
+  .skill-groups{display:grid; gap:16px}
+  .skill-groups h3, .edu h3{margin:0 0 8px; font-size:.95rem; font-weight:750}
+  .chips{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{
+    background:var(--surface-2); border:1px solid var(--blue-soft); color:var(--blue-dark);
+    font-weight:650; font-size:.88rem; border-radius:999px; padding:6px 11px;
+  }
+  .chip.plain{background:var(--surface); border-color:var(--line); color:var(--text-2)}
+  .edu p{margin:0; color:var(--text-2)}
+  .edu p strong{color:var(--text)}
+  .edu .school{color:var(--muted); font-size:.94rem; margin-top:2px}
+
+  /* Resumes */
+  .resumes{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+  .resume-card{
+    border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--surface);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .resume-card h3{margin:0; font-size:1.02rem; font-weight:750}
+  .resume-card p{margin:0; color:var(--muted); font-size:.93rem; flex:1}
+  .resume-btn{
+    margin-top:10px; align-self:flex-start;
+    display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:9px 14px;
+    border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted);
+    font-weight:700; font-size:.92rem; cursor:not-allowed;
+  }
+  .soon{font-size:.78rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#b45309; background:#fef3c7; border:1px solid #fde68a; padding:3px 7px; border-radius:999px}
+
+  /* Contact */
+  .contact-box{
+    margin-top:16px; border:1px solid var(--blue-soft); background:var(--surface-2);
+    border-radius:14px; padding:24px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:24px;
+  }
+  .contact-box h3{margin:0; font-size:1.2rem; letter-spacing:-.01em}
+  .contact-box p{margin:8px 0 0; color:var(--text-2)}
+  .contact-list{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+  .contact-list li{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid rgba(29,78,216,.12)}
+  .contact-list li:last-child{border-bottom:0}
+  .contact-list svg{width:18px; height:18px; color:var(--blue); flex:0 0 18px; margin-top:3px}
+  .contact-list b{display:block; font-size:.8rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+  .contact-list a, .contact-list span.val{font-weight:650; color:var(--text); word-break:break-word}
+  .contact-list a{color:var(--blue-dark)}
+
+  footer{
+    margin-top:44px; border-top:1px solid var(--line); padding:22px 0 34px;
+    color:var(--muted); font-size:.92rem;
+  }
+  .footer-inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px}
+  footer strong{color:var(--text-2)}
+
+  @media (max-width:760px){
+    .hero{padding-top:30px}
+    .hero-grid{grid-template-columns:72px 1fr; gap:16px}
+    .monogram-lg{width:72px; height:72px; border-radius:14px; font-size:1.5rem}
+    h1{font-size:1.85rem}
+    .role{font-size:1.05rem}
+    .stats{grid-template-columns:1fr 1fr}
+    .case-grid{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr; gap:2px}
+    .two-col{grid-template-columns:1fr}
+    .resumes{grid-template-columns:1fr}
+    .contact-box{grid-template-columns:1fr}
+    nav.main a{padding:10px 8px}
+    .brand small{display:none}
+    .topbar-inner{flex-wrap:wrap; padding-top:8px; padding-bottom:8px; row-gap:2px}
+    .brand{white-space:nowrap}
+    nav.main{order:2; width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Syed Daniyal Shah — home">
+      <span class="monogram-sm" aria-hidden="true">DS</span>
+      <span>Syed Daniyal Shah<small>Operations &amp; Systems</small></span>
+    </a>
+    <nav class="main" aria-label="Page sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#resumes">Resumes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="monogram-lg" aria-hidden="true">DS</div>
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i> Available for remote work</span>
+        <h1>Syed Daniyal Shah</h1>
+        <p class="role">Operations &amp; Systems Coordinator &nbsp;|&nbsp; Software Engineer</p>
+        <p class="meta"><strong>Islamabad, Pakistan (Remote)</strong> &nbsp;·&nbsp; Available any day and any time &nbsp;·&nbsp; Remote work only</p>
+      </div>
+    </div>
+
+    <p class="summary">
+      I am the <strong>Software &amp; Accounts Manager at The Educators School, Haripur</strong>, a role I have held since 2024.
+      I run a live school management system used by <strong>500+ people every day</strong>, and I coordinate staff, students and parents
+      day to day — accounts, reporting and follow-ups included. Before that I worked remotely with a US team at RediMinds,
+      and I build AI chatbots and lead-capture systems by integrating the ChatGPT or Claude API on the client’s own account.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:daniyalshah0011@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email me
+      </a>
+      <a class="btn btn-outline" href="#projects">See my projects</a>
+      <a class="btn btn-outline" href="#contact">Contact details</a>
+    </div>
+
+    <div class="quicklinks" aria-label="Direct links">
+      <a href="mailto:daniyalshah0011@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        daniyalshah0011@gmail.com
+      </a>
+      <a href="tel:+923379222822">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +92-337-9222822
+      </a>
+      <a href="https://www.linkedin.com/in/syeddaniyals/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.31h4.52V23H.24V8.31Zm7.98 0h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.22V8.31Z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/shah-7" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub — shah-7
+      </a>
+      <button class="btn btn-outline" type="button" id="copyEmail" style="min-height:36px; padding:6px 12px; font-size:.88rem;">Copy email</button>
+      <span class="copy-note" id="copyNote" role="status" aria-live="polite"></span>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats" aria-label="Key facts">
+      <div class="stat">
+        <b>500<span>+</span></b>
+        <span class="lbl"><strong>Daily users</strong> on the live school management system I run</span>
+      </div>
+      <div class="stat">
+        <b>2<span>+</span> yrs</b>
+        <span class="lbl"><strong>POS / admin dashboard</strong> running — inventory, reporting, dashboards</span>
+      </div>
+      <div class="stat">
+        <b>2024–Now</b>
+        <span class="lbl"><strong>The Educators School</strong>, Haripur — Software &amp; Accounts Manager</span>
+      </div>
+      <div class="stat">
+        <b>4 mo</b>
+        <span class="lbl"><strong>RediMinds internship</strong> — Dec 2023 to Mar 2024, US remote team</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep" />
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="section-head"><h2 id="projects-h">Projects</h2></div>
+    <p class="section-sub">Four pieces of real work. Each one is written as a short case study — the problem, my role, what was built, and what came of it.</p>
+
+    <div class="projects">
+
+      <article class="project">
+        <div class="project-top">
+          <h3>School Management System</h3>
+          <span class="when">2024 — Present</span>
+        </div>
+        <p class="org">The Educators School, Haripur</p>
+        <dl class="case-grid">
+          <div>
+            <dt>Problem</dt>
+            <dd>The school needed one system to handle students, staff, parents, accounts and daily reporting, instead of scattered manual records and follow-ups.</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd><strong>Software &amp; Accounts Manager</strong> — I built the system and I run it day to day, coordinating teachers, students and parents on it.</dd>
+          </div>
+          <div>
+            <dt>What was built</dt>
+            <dd>A live school management system covering the school’s daily operations, with teacher, student and parent access, accounts and reporting.</dd>
+          </div>
+          <div>
+            <dt>Outcome</dt>
+            <dd><strong>In daily use by 500+ users</strong> since 2024. It is the system the school runs on.</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <span class="stack">
+                <span class="tag">Plain JavaScript</span><span class="tag">React 18</span><span class="tag">Node.js</span>
+                <span class="tag">Express 5</span><span class="tag">Flat JSON files</span><span class="tag">JWT / bcrypt</span>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Link</dt>
+            <dd>No public demo — it is a live system holding student data. <strong>Walkthrough video available on request.</strong></dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>POS / Admin Dashboard</h3>
+          <span class="when">Running 2+ years</span>
+        </div>
+        <p class="org">Point of sale &amp; business admin</p>
+        <dl class="case-grid">
+          <div>
+            <dt>Problem</dt>
+            <dd>A business needed sales, stock and day-to-day admin in one place, with clear reports instead of manual tracking.</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd><strong>Builder and operator</strong> — I built the dashboard and have kept it running.</dd>
+          </div>
+          <div>
+            <dt>What was built</dt>
+            <dd>A POS and admin dashboard with <strong>inventory, reporting and management dashboards</strong> for daily business operations.</dd>
+          </div>
+          <div>
+            <dt>Outcome</dt>
+            <dd><strong>Running for 2+ years</strong> as a working admin system, not a one-off demo.</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <span class="stack">
+                <span class="tag">JavaScript</span><span class="tag">Admin dashboard</span><span class="tag">Inventory</span><span class="tag">Reporting</span>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Link</dt>
+            <dd>Details and walkthrough available on request.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>AI Chatbot + Lead Capture</h3>
+          <span class="when">Reusable template</span>
+        </div>
+        <p class="org">For small businesses — websites &amp; enquiries</p>
+        <dl class="case-grid">
+          <div>
+            <dt>Problem</dt>
+            <dd>Small businesses miss enquiries after hours and answer the same questions again and again by hand.</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd><strong>Builder</strong> — built with Claude guidance, using an AI-assisted workflow. I do not claim this as solo hand-coded work.</dd>
+          </div>
+          <div>
+            <dt>What was built</dt>
+            <dd>A reusable template: a <strong>chat widget + backend + lead capture</strong>, made by integrating ChatGPT (OpenAI API) or Claude API <strong>on the buyer’s own account and key</strong> — the buyer pays their own API costs.</dd>
+          </div>
+          <div>
+            <dt>Outcome</dt>
+            <dd>A working demo a buyer can try before ordering, answering only from the business’s own facts and capturing leads.</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <span class="stack">
+                <span class="tag">JavaScript</span><span class="tag">OpenAI API</span><span class="tag">Claude API</span><span class="tag">Lead capture</span>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Link</dt>
+            <dd>Live demo below — a sample bakery business.</dd>
+          </div>
+        </dl>
+        <div class="project-link">
+          <a href="https://muse.ai/s/sweet-crumb-bakery-demo-chatbot-mxg6xfxsvxtxs1xoxi/XiDJdmirh5TlAhyo5pNu5H93VPfesFS7G7F8BBdB8vY" target="_blank" rel="noopener">
+            Try the Sweet Crumb Bakery demo chatbot
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <span class="note">Demo only — a real client build runs on the client’s own API account.</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>Deepfake-Audio Detection — Frontend</h3>
+          <span class="when">Dec 2023 — Mar 2024</span>
+        </div>
+        <p class="org">RediMinds, Inc. — Southfield, Michigan, US (Remote)</p>
+        <dl class="case-grid">
+          <div>
+            <dt>Problem</dt>
+            <dd>The team’s in-house deepfake-audio models needed a clear, usable frontend so people could use them without touching the models directly.</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd><strong>AI Enabler — Internship.</strong> Team work. My part was the frontend for the models the team built.</dd>
+          </div>
+          <div>
+            <dt>What was built</dt>
+            <dd>The <strong>JavaScript frontend</strong> for the team’s in-house deepfake-audio detection models, including the interface for uploading audio and receiving an authenticity estimate.</dd>
+          </div>
+          <div>
+            <dt>Outcome</dt>
+            <dd>Completed the 4-month internship. My manager, <strong>Sara Adamski</strong>, gave me a recommendation on <strong>21 March 2024</strong>.</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <span class="stack">
+                <span class="tag">JavaScript</span><span class="tag">Frontend / UI</span><span class="tag">Team project</span>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Link</dt>
+            <dd>Recommendation available on my LinkedIn profile.</dd>
+          </div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="sep" />
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="section-head"><h2 id="exp-h">Experience</h2></div>
+
+    <div class="timeline">
+      <div class="job">
+        <div class="dates">2024 — Present</div>
+        <div>
+          <h3>Software &amp; Accounts Manager</h3>
+          <div class="company">The Educators School — Haripur, Pakistan (Hybrid)</div>
+          <ul>
+            <li>Run the live school management system used by 500+ staff, students and parents daily.</li>
+            <li>Coordinate staff, students and parents — daily operations, follow-ups and issue handling.</li>
+            <li>Handle accounts work, reporting and day-to-day administration for the school.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="dates">Dec 2023 — Mar 2024</div>
+        <div>
+          <h3>AI Enabler — Internship</h3>
+          <div class="company">RediMinds, Inc. — Southfield, Michigan, US (Remote)</div>
+          <p>Four-month remote internship with a US team. Built the JavaScript frontend for the team’s in-house deepfake-audio detection models. Manager: Sara Adamski, who recommended me on 21 March 2024.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="dates">2019 — Present</div>
+        <div>
+          <h3>Freelancer</h3>
+          <div class="company">Fiverr — Remote</div>
+          <p>Freelance services in business systems, POS / admin dashboards, and AI chatbots with lead capture. My proof of work is the live systems above — the school system and the POS dashboard — rather than order counts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep" />
+
+  <!-- SKILLS + EDUCATION -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="section-head"><h2 id="skills-h">Skills &amp; education</h2></div>
+    <div class="two-col">
+      <div class="skill-groups">
+        <div>
+          <h3>Systems &amp; development</h3>
+          <div class="chips">
+            <span class="chip">Plain JavaScript</span>
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Express</span>
+            <span class="chip">Claude / ChatGPT</span>
+          </div>
+        </div>
+        <div>
+          <h3>Operations &amp; office</h3>
+          <div class="chips">
+            <span class="chip plain">Operations</span>
+            <span class="chip plain">Coordination</span>
+            <span class="chip plain">Reporting</span>
+            <span class="chip plain">Follow-ups</span>
+            <span class="chip plain">Accounts</span>
+            <span class="chip plain">Google Workspace</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu">
+        <h3>Education</h3>
+        <p><strong>BSc Software Engineering</strong></p>
+        <p class="school">Iqra National University, Peshawar<br />2016 — 2021</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep" />
+
+  <!-- RESUMES -->
+  <section id="resumes" aria-labelledby="resumes-h">
+    <div class="section-head"><h2 id="resumes-h">Resumes</h2></div>
+    <p class="section-sub">Two versions, depending on the role. PDF files are being added — if you need one today, email me and I will send it straight away.</p>
+    <div class="resumes">
+      <div class="resume-card">
+        <h3>Generic Operations Resume</h3>
+        <p>For operations, coordination, support and admin roles — school operations, reporting, follow-ups and accounts first.</p>
+        <span class="resume-btn" aria-disabled="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download PDF <span class="soon">Coming soon</span>
+        </span>
+      </div>
+      <div class="resume-card">
+        <h3>Generic Tech Resume</h3>
+        <p>For developer and systems roles — JavaScript, React, Node.js, the school system, POS dashboard and AI chatbot work.</p>
+        <span class="resume-btn" aria-disabled="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download PDF <span class="soon">Coming soon</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="sep" />
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="section-head"><h2 id="contact-h">Contact</h2></div>
+    <div class="contact-box">
+      <div>
+        <h3>Looking for remote operations, support or systems help?</h3>
+        <p>I am available <strong>any day and any time</strong>, for <strong>remote work only</strong>, at a target of <strong>$400–$1,000 / month</strong>. The fastest way to reach me is email — I reply with my resume and a walkthrough of the school system if useful.</p>
+        <div class="actions" style="margin-top:16px">
+          <a class="btn btn-primary" href="mailto:daniyalshah0011@gmail.com">daniyalshah0011@gmail.com</a>
+          <a class="btn btn-outline" href="tel:+923379222822">Call +92-337-9222822</a>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <div><b>Email</b><a href="mailto:daniyalshah0011@gmail.com">daniyalshah0011@gmail.com</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div><b>Phone</b><a href="tel:+923379222822">+92-337-9222822</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.31h4.52V23H.24V8.31Zm7.98 0h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.22V8.31Z"/></svg>
+          <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/syeddaniyals/" target="_blank" rel="noopener">linkedin.com/in/syeddaniyals</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <div><b>GitHub</b><a href="https://github.com/shah-7" target="_blank" rel="noopener">github.com/shah-7</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Location</b><span class="val">Islamabad, Pakistan — remote only</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span><strong>Syed Daniyal Shah</strong> — Available for remote operations, support and systems work.</span>
+    <span>Islamabad, Pakistan · <span id="year"></span></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var copyBtn = document.getElementById('copyEmail');
+  var copyNote = document.getElementById('copyNote');
+  var email = 'daniyalshah0011@gmail.com';
+  copyBtn.addEventListener('click', function () {
+    function done() {
+      copyNote.textContent = 'Email copied.';
+      setTimeout(function(){ copyNote.textContent = ''; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function () {
+        copyNote.textContent = email;
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { copyNote.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
